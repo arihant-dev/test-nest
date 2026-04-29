@@ -11,6 +11,9 @@ export class Student {
 
     @Column()
     promotion: string;
+    
+    @Column({ default: 0 })
+    recommendations: number;
 
     @ManyToMany(() => Course, (course) => course.students, { cascade: true, })
     @JoinTable()

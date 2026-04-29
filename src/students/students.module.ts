@@ -4,9 +4,10 @@ import { StudentsController } from './students.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Student } from './entities/student.entity';
 import { Course } from '../courses/entities/course.entity';
+import { Event } from '../events/entities/events.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Student, Course])],
+  imports: [TypeOrmModule.forFeature([Student, Course, Event])],
   controllers: [StudentsController],
   providers: [StudentsService],
 })
