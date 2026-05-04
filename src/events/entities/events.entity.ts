@@ -15,5 +15,4 @@ name: string;
 
 @Column('jsonb')
 payload: Record<string, any>;
-
 }

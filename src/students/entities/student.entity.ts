@@ -18,4 +18,6 @@ export class Student {
     @ManyToMany(() => Course, (course) => course.students, { cascade: true, })
     @JoinTable()
     courses: Course[];
+
+    
 }

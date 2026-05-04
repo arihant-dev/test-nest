@@ -7,14 +7,19 @@ import { DataSource, Repository } from 'typeorm';
 import { Course } from '../courses/entities/course.entity';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import { Event } from '../events/entities/events.entity';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class StudentsService {
   constructor(
   @InjectRepository(Student) private readonly studentRepository: Repository<Student>,
   @InjectRepository(Course) private readonly courseRepository: Repository<Course>,
-  private dataSource: DataSource
-) {}
+  private dataSource: DataSource,
+  private readonly configService: ConfigService,
+) {
+  const databaseHost = this.configService.get<string>('DATABASE_HOST');
+  console.log(`Database Host: ${databaseHost}`);
+}
   async create(createStudentDto: CreateStudentDto) {
     const courses = await  Promise.all(createStudentDto.courses?.map(({name}) => this.preloadCoursesByName(name)) || []);
     const student = this.studentRepository.create({ ...createStudentDto, courses });
