@@ -14,5 +14,5 @@ export class Course {
     students: Student[];
 
     @ManyToOne(() => Teacher, (teacher) => teacher.courses)
-    teacher: Teacher;
+    teacher: Teacher | null;
 }
