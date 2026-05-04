@@ -1,6 +1,5 @@
 import { DataSource } from "typeorm";
 import { Student } from "./src/students/entities/student.entity";
-import { StudentRefactor1777480557610 } from "./src/migrations/1777480557610-StudentRefactor";
 import { Course } from "./src/courses/entities/course.entity";
 import { Teacher } from "./src/teacher/entities/teacher.entity";
 import { TeacherCreate1777486359609 } from "./src/migrations/1777486359609-TeacherCreate";
