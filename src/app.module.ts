@@ -7,6 +7,7 @@ import { CourseModule } from './courses/course.module';
 import { ConfigModule } from '@nestjs/config';
 import * as Joi from '@hapi/joi'
 import { TeacherModule } from './teacher/teacher.module';
+import { CommonModule } from './common/common.module';
 
 @Module({
   imports: [
@@ -29,7 +30,7 @@ import { TeacherModule } from './teacher/teacher.module';
     autoLoadEntities: true,
     synchronize: true,
     poolSize: 10,
-  }), StudentsModule, CourseModule, TeacherModule],
+  }), StudentsModule, CourseModule, TeacherModule, CommonModule],
   controllers: [AppController],
   providers: [AppService],
 })
