@@ -9,9 +9,9 @@ export class StudentGuard implements CanActivate {
   ): boolean | Promise<boolean> | Observable<boolean> {
     const request = context.switchToHttp().getRequest<Request>();
 
-    const studentHeader = request.headers['x-student-header'];
+    const studentHeader = request.headers['x-student'];
     
-    if (!studentHeader) {
+    if (studentHeader == "true") {
       return false;
     }
     return true;

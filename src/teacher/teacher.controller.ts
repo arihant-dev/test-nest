@@ -27,6 +27,11 @@ export class TeacherController {
         return this.teacherService.findOne(+id);
     }
 
+    @Get(':name')
+    findOneByName(@Param('name') name: string) {
+        return this.teacherService.findOneByName(name);
+    }
+
     @Patch(':id')
     update(@Param('id') id: string, @Body() updateTeacherDto: UpdateTeacherDto) {
         return this.teacherService.update(+id, updateTeacherDto);

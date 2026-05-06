@@ -27,6 +27,14 @@ export class TeacherService {
         return teacher;
     }
 
+    async findOneByName(name: string) {
+        const teacher = await this.teacherRepository.findOne({ where: { name }, relations: { courses: true } });
+        if (!teacher) {
+            throw new Error(`Teacher with name ${name} not found`);
+        }
+        return teacher;
+    }
+
     async create(createTeacherDto: CreateTeacherDto) {
         const queryRunner = this.dataSource.createQueryRunner();
         await queryRunner.connect();
